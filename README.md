@@ -2,7 +2,7 @@
 
 Future Interns, Prompt Engineering, Task 1.
 
-**Live demo:** https://YOUR-USERNAME.github.io/REPO-NAME/
+**Live demo:** https://prarthana-2402.github.io/FUTURE_PE_1/
 
 ## Business chosen
 TODO: name, type, area, and why you chose it. The files in `outputs/` use fictional sample businesses.
