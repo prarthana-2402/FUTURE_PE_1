@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CopyCraft: website copy for local businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324d;--teal:#0f7c78;--marigold:#f2a33a;--rose:#d9587a;--mist:#eaf1f6;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--mist);min-height:100vh;padding:24px 16px 48px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vmax 40vmax at 8% 12%,#f2a33a88,transparent 70%),radial-gradient(45vmax 45vmax at 95% 25%,#0f7c7877,transparent 70%),radial-gradient(40vmax 40vmax at 45% 100%,#d9587a66,transparent 70%)}
+.wrap{max-width:1140px;margin:auto}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;max-width:18ch}
+header p{max-width:60ch;margin:10px 0 24px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 18px 50px -24px #17324d66}
+main{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}nav button{padding:8px 6px;font-size:.78rem}}
+main>*{min-width:0}
+form{padding:20px}
+label{display:block;font-weight:700;font-size:.9rem;margin-top:12px}
+input,select,textarea{width:100%;font:inherit;font-weight:400;color:inherit;background:#fffc;border:1px solid #17324d26;border-radius:12px;padding:9px 12px;margin-top:4px}
+textarea{resize:vertical;min-height:96px}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+button{font:700 .95rem Figtree,system-ui,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;background:var(--teal);color:#fff;transition:transform .15s,background .2s}
+button:active{transform:scale(.96)}
+button.soft{background:#fff9;color:var(--ink);border:1px solid #17324d22}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav{display:flex;gap:4px;padding:6px;overflow-x:auto;position:sticky;top:8px;z-index:2}
+nav button{background:transparent;color:var(--ink);white-space:nowrap;flex:1}
+nav button[aria-selected=true]{background:var(--ink);color:#fff}
+#view{padding:clamp(18px,4vw,36px);margin-top:14px}
+.hero{text-align:center;padding:20px 0}
+.hero h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;margin-bottom:12px}
+.hero p{max-width:56ch;margin:0 auto 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{background:#fffb;border-radius:14px;padding:16px;border-top:4px solid var(--teal)}
+.card:nth-child(3n+2){border-color:var(--marigold)}.card:nth-child(3n){border-color:var(--rose)}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#fffc;border-radius:14px;padding:16px;font:.9rem/1.6 ui-monospace,Menlo,monospace;margin:8px 0 20px}
+.note{background:#fff3dc;border-radius:12px;padding:10px 14px;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root[data-theme=midnight]{--ink:#fff;--teal:#ff7a1a;--mist:#07080d;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14);color-scheme:dark}
+[data-theme=midnight] body:before{background:radial-gradient(42vmax 42vmax at 90% 8%,#ff7a1a3d,transparent 70%),radial-gradient(36vmax 36vmax at 0% 70%,#ff7a1a22,transparent 70%),radial-gradient(40vmax 40vmax at 60% 100%,#ffffff12,transparent 70%)}
+[data-theme=midnight] .glass{box-shadow:0 24px 60px -30px #000,inset 0 1px 0 #ffffff1f}
+[data-theme=midnight] :is(input,select,textarea,pre,.card){background:#ffffff0d;border-color:#ffffff24}
+[data-theme=midnight] .card{border-top-color:#ff7a1a}
+[data-theme=midnight] option{background:#12131a}
+[data-theme=midnight] button{background:linear-gradient(135deg,#ff9a3d,#ff6a00);color:#140a02}
+[data-theme=midnight] button.soft{background:#ffffff0f;color:#fff;border-color:#ffffff30}
+[data-theme=midnight] nav button{background:transparent;color:#fff}
+[data-theme=midnight] nav button[aria-selected=true]{background:#ff7a1a;color:#140a02}
+[data-theme=midnight] .note{background:#ff7a1a1f;border:1px solid #ff7a1a55}
+[data-theme=midnight] #toast{background:#fff;color:#07080d}
+#theme{margin-bottom:18px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button type="button" class="soft" id="theme">Switch to daylight colours</button><h1>Website copy your local business can publish</h1>
+<p>Enter the business details once. Get homepage, services and call-to-action copy, plus the exact prompts to refine it in ChatGPT, Claude or Gemini.</p></header>
+<main>
+<form class="glass" id="f" onsubmit="return false">
+<label>Business type<select name="type"><option value="salon">Salon</option><option value="cafe">Cafe</option><option value="clinic">Clinic</option><option value="coaching">Coaching center</option><option value="agency">Small agency</option></select></label>
+<label>Business name<input name="name"></label>
+<label>Area and city<input name="place"></label>
+<label>Main customers<input name="audience"></label>
+<label>Services, one per line as: name | what's included<textarea name="services"></textarea></label>
+<label>One true reason to choose you<input name="usp"></label>
+<label>Phone or WhatsApp<input name="phone"></label>
+<label>Offer or deadline (only if real)<input name="offer"></label>
+<div class="row"><button type="button" id="save">Save client</button><button type="button" class="soft" id="sample">Load sample</button></div>
+<label>Saved clients<select id="clients"></select></label>
+</form>
+<section>
+<nav class="glass" role="tablist">
+<button role="tab" data-t="home" aria-selected="true">Homepage</button><button role="tab" data-t="services">Services</button><button role="tab" data-t="cta">Calls to action</button><button role="tab" data-t="prompts">Prompts</button>
+</nav>
+<div class="glass" id="view" aria-live="polite"></div>
+<div class="row"><button id="copy">Copy this tab</button><button class="soft" id="dl">Download all as .md</button></div>
+</section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+/* Add a new business type here and the whole app supports it. */
+const TYPES={
+salon:{label:"salon",tone:"warm and friendly",verb:"Book your visit",head:(n,p)=>`Look like your best self in ${p}`,sub:n=>`${n} gives you relaxed, careful styling that suits your face, your routine and your budget.`,sample:{name:"Glow Studio (sample)",place:"Jayanagar, Bengaluru",audience:"students and working women",services:"Haircut and styling | consultation, wash, cut, blow-dry\nFacial care | skin check, cleanse, massage, mask\nBridal makeup | trial session, makeup, hair, draping help",usp:"Prices are explained before we start",phone:"+91 00000 00000",offer:""}},
+cafe:{label:"cafe",tone:"friendly and lively",verb:"Visit us today",head:(n,p)=>`Your new favourite table in ${p}`,sub:n=>`Fresh food, good coffee and an easy place to sit a while at ${n}.`,sample:{name:"Kettle Corner (sample)",place:"Basavanagudi, Bengaluru",audience:"students and families",services:"Filter coffee and teas | brewed to order\nAll-day snacks | sandwiches, rolls, bakes\nSmall celebrations | reserved tables, set menu",usp:"Food is made after you order",phone:"+91 00000 00000",offer:""}},
+clinic:{label:"clinic",tone:"professional and reassuring",verb:"Book an appointment",head:(n,p)=>`Clear, patient care in ${p}`,sub:n=>`At ${n}, you get time to ask questions and a plan you can understand.`,sample:{name:"CareFirst Clinic (sample)",place:"V V Puram, Bengaluru",audience:"families and senior citizens",services:"General consultation | history, examination, advice\nHealth check-ups | basic tests, report review\nFollow-up visits | progress review, plan update",usp:"Every report is explained in plain language",phone:"+91 00000 00000",offer:""}},
+coaching:{label:"coaching center",tone:"encouraging and professional",verb:"Book a demo class",head:(n,p)=>`Learn with a plan in ${p}`,sub:n=>`${n} helps students build strong basics and steady study habits.`,sample:{name:"BrightPath Academy (sample)",place:"Banashankari, Bengaluru",audience:"school and PU students",services:"Maths coaching | concept classes, practice sheets, tests\nScience coaching | lessons, lab explainers, doubt hour\nExam revision | timetable, mock papers, feedback",usp:"A weekly doubt-clearing hour is included",phone:"+91 00000 00000",offer:""}},
+agency:{label:"agency",tone:"professional and direct",verb:"Request a free call",head:(n,p)=>`Marketing that makes sense for ${p} businesses`,sub:n=>`${n} plans, builds and improves your online presence in clear steps.`,sample:{name:"PixelNest (sample)",place:"Malleshwaram, Bengaluru",audience:"small shop owners",services:"Website setup | pages, mobile layout, contact form\nSocial media | content calendar, posts, monthly review\nGoogle Business Profile | setup, photos, hours",usp:"You own every account and file we create",phone:"+91 00000 00000",offer:""}}};
+const $=s=>document.querySelector(s),f=$("#f");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(){try{return JSON.parse(localStorage.cc||"{}")}catch{return{}}},set(v){try{localStorage.cc=JSON.stringify(v);return true}catch{return false}}};
+let tab="home";
+function data(){const d=Object.fromEntries(new FormData(f));for(const k in d)d[k]=d[k].trim();d.name||="Your business";d.place||="your area";d.audience||="local customers";
+d.list=(d.services||"").split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(a=>a[0]).map(([n,i])=>({n,i:i||""}));return d}
+function copy(d){const t=TYPES[d.type];return{
+home:{h:t.head(d.name,d.place),s:t.sub(d.name),i:`We are a ${t.label} in ${d.place} serving ${d.audience}.${d.usp?" "+d.usp.replace(/\.$/,"")+".":""} Tell us what you need and we will help you choose.`,b:t.verb},
+services:d.list.map(s=>({n:s.n,i:s.i?`Includes ${s.i}.`:"Ask us what is included.",w:`Choose this if you want ${s.n.toLowerCase()} from a team in ${d.place}.`})),
+cta:[["Booking",`${t.verb}. Call or message ${d.name}${d.phone?" on "+d.phone:""}.`],["Trust",d.usp?`Why people can feel sure: ${d.usp.replace(/\.$/,"")}.`:"Add one true reason to choose you to create trust copy."],["Location",`Find ${d.name} in ${d.place}. Ask us for directions.`],[d.offer?"Offer":"Next step",d.offer?`${d.offer}. ${t.verb} before it ends.`:`Have a question first? Send a message and ask.`]]}}
+function prompts(d){const t=TYPES[d.type];
+const ctx=`ROLE: You are a website copywriter for local businesses.
+BUSINESS: ${d.name}, a ${t.label} in ${d.place}
+CUSTOMERS: ${d.audience}
+SERVICES:
+${d.list.map(s=>"- "+s.n+": "+s.i).join("\n")}
+REASON TO CHOOSE US: ${d.usp||"not provided"}
+CONTACT: ${d.phone||"not provided"}
+OFFER: ${d.offer||"none"}
+TONE: ${t.tone}; confident, simple English
+RULES: Lead with the customer's benefit. Use only the facts above. Never invent reviews, awards, prices, numbers or results. Avoid generic phrases such as "one-stop solution". If a fact is missing, write [ASK OWNER].`;
+return[["1. Homepage",`${ctx}\n\nTASK: Write 3 headline options (max 9 words), 1 sub-headline (max 20 words), a 50-word introduction and 1 button label. Say which headline you would use and why.`],
+["2. Services page",`${ctx}\n\nTASK: For each service give: name, one-line benefit, what is included, and why to choose us for it. Max 60 words per service.`],
+["3. Calls to action",`${ctx}\n\nTASK: Write 2 booking prompts, 2 trust lines, 1 location line and 1 urgency line. Write urgency only if OFFER is not "none".`],
+["4. Quality check",`${ctx}\n\nTASK: Review the copy pasted below. Flag any claim not supported by the facts, any generic sentence and any weak button. Then rewrite only the flagged lines.\n\nCOPY:\n[paste here]`]]}
+function text(which){const d=data(),c=copy(d);
+if(which==="home")return`# Homepage\n\n## ${c.home.h}\n${c.home.s}\n\n${c.home.i}\n\nButton: ${c.home.b}`;
+if(which==="services")return"# Services\n\n"+c.services.map(s=>`## ${s.n}\n${s.i}\n${s.w}`).join("\n\n");
+if(which==="cta")return"# Calls to action\n\n"+c.cta.map(([k,v])=>`**${k}:** ${v}`).join("\n\n");
+return"# Prompts\n\n"+prompts(d).map(([k,v])=>`## ${k}\n\n\`\`\`\n${v}\n\`\`\``).join("\n\n")}
+function render(){const d=data(),c=copy(d);let h="";
+if(tab==="home")h=`<div class="hero"><h2>${esc(c.home.h)}</h2><p><b>${esc(c.home.s)}</b></p><p>${esc(c.home.i)}</p><button onclick="go('cta')">${esc(c.home.b)}</button></div>`;
+if(tab==="services")h=`<h2>Services at ${esc(d.name)}</h2><div class="cards">${c.services.map(s=>`<div class="card"><h3>${esc(s.n)}</h3><p>${esc(s.i)}</p><p>${esc(s.w)}</p></div>`).join("")||"<p>Add a service in the form to see it here.</p>"}</div>`;
+if(tab==="cta")h=`<h2>Calls to action</h2><div class="cards">${c.cta.map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join("")}</div>`;
+if(tab==="prompts")h=`<p class="note">The preview tabs use built-in templates. For AI-written versions, paste these prompts into ChatGPT, Claude or Gemini.</p>`+prompts(d).map(([k,v],i)=>`<h3>${k}</h3><pre>${esc(v)}</pre><button class="soft" onclick="clip(prompts(data())[${i}][1])">Copy prompt ${i+1}</button><br><br>`).join("");
+$("#view").innerHTML=h}
+function go(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));render()}
+function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(t.x);t.x=setTimeout(()=>t.className="",1800)}
+async function clip(s){try{await navigator.clipboard.writeText(s);toast("Copied")}catch{toast("Copy is blocked here. Select the text instead.")}}
+function fill(o){for(const k in o)if(f.elements[k])f.elements[k].value=o[k];render()}
+function clients(){$("#clients").innerHTML='<option value="">Choose a saved client</option>'+Object.keys(store.get()).map(n=>`<option>${esc(n)}</option>`).join("")}
+function sample(){fill(TYPES[f.elements.type.value].sample)}
+f.addEventListener("input",e=>{if(e.target.name)render()});
+f.elements.type.addEventListener("change",sample);
+$("#sample").onclick=sample;
+$("#clients").onchange=e=>{const c=store.get()[e.target.value];if(c)fill(c)};
+$("#save").onclick=()=>{const{list,...d}=data(),s=store.get();s[d.name]=d;toast(store.set(s)?"Client saved":"This browser blocked saving");clients()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("#copy").onclick=()=>clip(text(tab));
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["home","services","cta","prompts"].map(text).join("\n\n---\n\n")],{type:"text/markdown"}));a.download="website-copy.md";a.click();toast("Downloaded")};
+/* Ink reveal: an uneven blot that spreads from where you tap. */
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+function blot(x,y,r){const k=[1,.78,1.12,.86,1.05,.74,1.18,.9,1,.8,1.15,.84,1.08,.76,1.1,.88];
+return"polygon("+k.map((m,i)=>{const a=i/k.length*Math.PI*2;return`${x+Math.cos(a)*r*m}px ${y+Math.sin(a)*r*m}px`}).join(",")+")"}
+function spread(el,x,y,w,h,opt){const R=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))*1.45;
+el.animate({clipPath:[blot(x,y,0),blot(x,y,R)]},{duration:750,easing:"cubic-bezier(.55,0,.25,1)",...opt})}
+function reveal(e){if(calm.matches)return;const v=$("#view"),b=v.getBoundingClientRect(),x=e&&e.clientX?e.clientX-b.left:b.width/2,y=e&&e.clientY?0:b.height/3;spread(v,x,y,b.width,b.height)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=e=>{go(b.dataset.t);reveal(e)});
+$("#theme").onclick=e=>{const x=e.clientX||40,y=e.clientY||40;
+const swap=()=>{const dark=document.documentElement.dataset.theme!=="midnight";document.documentElement.dataset.theme=dark?"midnight":"daylight";$("#theme").textContent=dark?"Switch to daylight colours":"Switch to midnight colours"};
+if(!document.startViewTransition||calm.matches)return swap();
+document.startViewTransition(swap).ready.then(()=>spread(document.documentElement,x,y,innerWidth,innerHeight,{duration:900,pseudoElement:"::view-transition-new(root)"}))};
+clients();sample();reveal();
+</script>
+</body>
+</html>
