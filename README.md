@@ -5,7 +5,7 @@ Future Interns, Prompt Engineering, Task 1.
 **Live demo:** https://prarthana-2402.github.io/FUTURE_PE_1/
 
 ## Business chosen
-TODO: name, type, area, and why you chose it. The files in `outputs/` use fictional sample businesses.
+TODO: Glow Studio, a fictional salon in Jayanagar, Bengaluru, used as a demo. The copy in outputs/ is for this sample, not a real business.
 
 ## The problem
 Small businesses often have no clear website text. CopyCraft turns a few facts into homepage, services and call-to-action copy.
@@ -27,8 +27,7 @@ Each prompt has a role, business facts, tone, strict rules and one task.
 The live preview uses built-in templates, not an AI model. The prompts are for refining the copy with AI.
 
 ## Tools used
-TODO: keep only the ones you used (ChatGPT, Claude, Gemini, Lovable, Framer AI).
-The app was built with help from Claude.
+TODO: Claude, for running the prompts and helping build the app.
 
 ## Run and deploy
 Open `index.html`. To publish: repository Settings > Pages > Deploy from a branch > `main` / root.
